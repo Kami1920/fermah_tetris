@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CRYPTO BLOCKS: BUILD YOUR TOWN — Powered by Fermah &amp; Ultramint</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="bgfx"></canvas>
+
+<div id="app">
+  <header id="topbar">
+    <div class="brand fm"><img data-logo="fermah" alt="Fermah logo"><span>FERMAH</span></div>
+    <div class="title-wrap">
+      <h1>CRYPTO BLOCKS</h1>
+      <div class="subtitle">BUILD YOUR TOWN</div>
+      <div class="powered">POWERED BY <b class="fm">FERMAH</b> &amp; <b class="um">ULTRAMINT</b></div>
+    </div>
+    <div class="brand um"><img data-logo="ultra" alt="Ultramint logo"><span>ULTRAMINT</span></div>
+    <div id="topBtns">
+      <button class="iconBtn" id="musicTopBtn" title="Music on/off">&#9835;</button>
+      <button class="iconBtn" id="pauseBtn" title="Pause (P)">&#10074;&#10074;</button>
+    </div>
+  </header>
+
+  <main id="gamewrap">
+    <aside id="panelLeft">
+      <section class="card" id="charCard">
+        <div class="cardTitle">YOUR BUDDY</div>
+        <canvas id="sharkCv" width="200" height="232"></canvas>
+        <div id="sharkBubble">Let's build the town!</div>
+      </section>
+      <section class="card" id="powersCard">
+        <div class="cardTitle">SPECIAL POWERS</div>
+        <div class="power" id="pwFermah">
+          <img data-logo="fermah" alt="Fermah">
+          <div class="pwInfo">
+            <div class="pwName">FERMAH MEGA BLAST</div>
+            <div class="pwBar"><i></i><span class="pwTag">READY!</span></div>
+          </div>
+        </div>
+        <div class="power" id="pwUltra">
+          <img data-logo="ultra" alt="Ultramint">
+          <div class="pwInfo">
+            <div class="pwName">ULTRAMINT MINT CLEANER</div>
+            <div class="pwBar"><i></i><span class="pwTag">READY!</span></div>
+          </div>
+        </div>
+      </section>
+      <section class="card" id="townCard">
+        <div class="cardTitle">BUILD YOUR TOWN</div>
+        <canvas id="houseCv" width="164" height="150"></canvas>
+        <div id="houseName">CRYPTO COTTAGE</div>
+        <div id="houseBarWrap"><div class="pwBar"><i id="houseBar"></i></div></div>
+        <div class="houseLbl" id="houseLbl">next upgrade at 2,000 pts</div>
+      </section>
+    </aside>
+
+    <section id="boardZone">
+      <div id="boardFrame">
+        <div class="frameTop">
+          <img data-logo="fermah" alt="Fermah"><span class="fn">FERMAH</span><span class="x">&times;</span><span class="un">ULTRAMINT</span><img data-logo="ultra" alt="Ultramint">
+          <a href="https://ultramint.xyz" target="_blank" rel="noopener">ultramint.xyz</a>
+        </div>
+        <div id="boardHolder">
+          <canvas id="boardCv" width="320" height="640"></canvas>
+          <div id="notify"></div>
+        </div>
+        <div class="frameBottom">
+          <span class="tk btc">&#8383;</span><span class="tk eth">&#926;</span><span class="tk sol">SOL</span><span class="tk trx">&#8366;</span>
+          <a href="https://ultramint.xyz" target="_blank" rel="noopener">ultramint.xyz</a>
+        </div>
+      </div>
+      <div id="touchControls">
+        <button class="tbtn wide" id="tLeft">&#9664;</button>
+        <button class="tbtn" id="tRot">&#8635;</button>
+        <button class="tbtn wide" id="tRight">&#9654;</button>
+        <button class="tbtn" id="tSoft">&#9660;</button>
+        <button class="tbtn" id="tHard">&#9660;&#9660;</button>
+      </div>
+    </section>
+
+    <aside id="panelRight">
+      <section class="card" id="nextCard">
+        <div class="cardTitle">NEXT BLOCK</div>
+        <canvas id="nextCv" width="120" height="120"></canvas>
+      </section>
+      <section class="card" id="statsCard">
+        <div class="statRow"><span class="statLbl">SCORE</span><span class="statVal" id="scoreVal">0</span></div>
+        <div class="statRow"><span class="statLbl">HIGH SCORE</span><span class="statVal" id="bestVal">0</span></div>
+        <div class="statRow"><span class="statLbl">LEVEL</span><span class="statVal" id="levelVal">1</span></div>
+        <div class="statRow"><span class="statLbl">LINES</span><span class="statVal" id="linesVal">0</span></div>
+      </section>
+      <section class="card" id="audioCard">
+        <div class="cardTitle">AUDIO SETTINGS</div>
+        <div class="audioRow">
+          <button class="iconBtn" id="musicBtn">&#9835;</button>
+          <label>MUSIC</label>
+          <input type="range" class="vol" id="musicVol" min="0" max="100" value="70">
+        </div>
+        <div class="audioRow">
+          <button class="iconBtn" id="sfxBtn">&#9874;</button>
+          <label>SFX</label>
+          <input type="range" class="vol" id="sfxVol" min="0" max="100" value="80">
+        </div>
+      </section>
+      <section class="card" id="helpCard">
+        <div class="cardTitle">CONTROLS</div>
+        <div class="keyrow"><span>Move</span><b>&#8592; &#8594;</b></div>
+        <div class="keyrow"><span>Rotate</span><b>&#8593;</b></div>
+        <div class="keyrow"><span>Soft drop</span><b>&#8595;</b></div>
+        <div class="keyrow"><span>Hard drop</span><b>SPACE</b></div>
+        <div class="keyrow"><span>Pause</span><b>P</b></div>
+      </section>
+    </aside>
+  </main>
+  <footer>
+    <div class="site"><a href="https://ultramint.xyz" target="_blank" rel="noopener">https://ultramint.xyz</a></div>
+    <div class="credits">CREATED BY <b>Twitter / X: @Bitbox50</b> &nbsp;&middot;&nbsp; <b>Discord: kami195</b></div>
+    <div class="powered" style="margin-top:6px">POWERED BY <b class="fm">FERMAH</b> &amp; <b class="um">ULTRAMINT</b></div>
+  </footer>
+</div>
+
+<!-- ============ INTRO SCREEN ============ -->
+<div class="ov" id="introOv">
+  <div class="ovPanel">
+    <div class="poweredTag">POWERED BY <span class="fm">FERMAH</span> &amp; <span class="um">ULTRAMINT</span></div>
+    <h1 class="bigTitle" style="margin-top:-6px">CRYPTO BLOCKS</h1>
+    <div class="bigSub">BUILD YOUR TOWN</div>
+    <div class="introLogos">
+      <img data-logo="fermah" alt="Fermah logo"><span class="nm">FERMAH</span>
+      <span class="x">&times;</span>
+      <img data-logo="ultra" alt="Ultramint logo"><span class="nm um">ULTRAMINT</span>
+    </div>
+    <div class="mascotRow">
+      <div class="mascotCard">
+        <div class="tag">OFFICIAL MASCOT</div>
+        <img id="mascotImg" alt="Official mascot">
+        <div class="tag" style="margin-top:6px">PIXEL VERSION &#9654;</div>
+      </div>
+      <canvas id="introShark" width="200" height="232"></canvas>
+    </div>
+    <button id="startBtn" class="bigBtn pulse">&#9654; START GAME</button>
+    <div class="hint"><b>&#8592;&#8594;</b> move &nbsp; <b>&#8593;</b> rotate &nbsp; <b>&#8595;</b> soft drop &nbsp; <b>SPACE</b> hard drop &nbsp;&mdash;&nbsp; mobile: on-screen pads</div>
+    <div class="site"><a href="https://ultramint.xyz" target="_blank" rel="noopener">https://ultramint.xyz</a></div>
+    <div class="credits">CREATED BY <b>Twitter / X: @Bitbox50</b> &nbsp;&middot;&nbsp; <b>Discord: kami195</b></div>
+  </div>
+</div>
+
+<!-- ============ GAME OVER SCREEN ============ -->
+<div class="ov hidden" id="overOv">
+  <div class="ovPanel">
+    <h1 class="overTitle">GAME OVER</h1>
+    <canvas id="overShark" width="200" height="232"></canvas>
+    <div class="overStats">
+      <div>FINAL SCORE<br><b class="fs" id="finalScore">0</b></div>
+      <div>BEST SCORE<br><b id="finalBest">0</b></div>
+      <div id="newRecord" class="hidden">&#9733; NEW HIGH SCORE! &#9733;</div>
+    </div>
+    <div class="btnRow">
+      <button id="againBtn" class="bigBtn">&#8635; PLAY AGAIN</button>
+      <button id="menuBtn" class="btn">MENU</button>
+    </div>
+    <div class="credits">CREATED BY <b>@Bitbox50</b> (X) &nbsp;&middot;&nbsp; <b>kami195</b> (Discord) &nbsp;&middot;&nbsp; <a href="https://ultramint.xyz" target="_blank" rel="noopener">ultramint.xyz</a></div>
+  </div>
+</div>
+
+<!-- ============ PAUSE SCREEN ============ -->
+<div class="ov hidden" id="pauseOv">
+  <div class="ovPanel" style="max-width:380px">
+    <div class="pauseTitle">PAUSED</div>
+    <div class="btnRow">
+      <button id="resumeBtn" class="bigBtn">&#9654; RESUME</button>
+      <button id="restartBtn" class="btn">&#8635; RESTART</button>
+    </div>
+    <div class="hint">Press <b>P</b> to resume</div>
+  </div>
+</div>
+<script src="font.js"></script>
+<script src="asset-fermah.js"></script>
+<script src="asset-ultra.js"></script>
+<script src="asset-mascot.js"></script>
+<script src="sprites.js"></script>
+<script src="core.js"></script>
+<script src="audio-ui.js"></script>
+</body>
+</html>
